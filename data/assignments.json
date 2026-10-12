@@ -1,0 +1,9 @@
+[
+  {
+    "assignment_id": "lab-01",
+    "title": "Лабораторная работа 1",
+    "description": "Тестовое задание для проверки импорта сдач",
+    "requirements": ["Предоставить текстовое объяснение", "Приложить исходный код"],
+    "allowed_templates": ["# TODO: implement", "def main():"]
+  }
+]
