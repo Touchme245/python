@@ -1,0 +1,1145 @@
+{
+  "environment": {
+    "python": "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "implementation": "CPython"
+  },
+  "seed": 20261025,
+  "records": 30,
+  "labeled_pairs": 40,
+  "tune_pairs": 20,
+  "evaluation_pairs": 20,
+  "family_split": {
+    "tune": [
+      "fam-a",
+      "fam-b",
+      "fam-c"
+    ],
+    "evaluation": [
+      "fam-d",
+      "fam-e",
+      "fam-f"
+    ]
+  },
+  "methods": {
+    "token": {
+      "selected_threshold": 0.75,
+      "tuning": {
+        "method": "token",
+        "threshold": 0.75,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unknown_count": 0,
+        "unknown_rate": 0.0,
+        "rows": [
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-b-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.7,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-c-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.24,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-a-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.24,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s2",
+            "right_id": "fam-b-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.7,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s2",
+            "right_id": "fam-c-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.24,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s3",
+            "right_id": "fam-c-s4",
+            "truth": false,
+            "template_only": false,
+            "score": 0.24,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s4",
+            "right_id": "fam-b-s5",
+            "truth": false,
+            "template_only": false,
+            "score": 0.7,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s4",
+            "right_id": "fam-c-s2",
+            "truth": false,
+            "template_only": false,
+            "score": 0.24,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "token",
+        "threshold": 0.75,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unknown_count": 0,
+        "unknown_rate": 0.0,
+        "rows": [
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-e-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.1875,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-f-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.25,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-d-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.12903225806451613,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s2",
+            "right_id": "fam-e-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.1875,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s2",
+            "right_id": "fam-f-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.25,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s3",
+            "right_id": "fam-f-s4",
+            "truth": false,
+            "template_only": false,
+            "score": 0.12903225806451613,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s5",
+            "right_id": "fam-e-s2",
+            "truth": false,
+            "template_only": false,
+            "score": 0.1875,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s4",
+            "right_id": "fam-f-s1",
+            "truth": false,
+            "template_only": false,
+            "score": 0.25,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          }
+        ]
+      }
+    },
+    "ast": {
+      "selected_threshold": 0.8,
+      "tuning": {
+        "method": "ast",
+        "threshold": 0.8,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unknown_count": 0,
+        "unknown_rate": 0.0,
+        "rows": [
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-a-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s1",
+            "right_id": "fam-b-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.75,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-b-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s1",
+            "right_id": "fam-c-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.17647058823529413,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-c-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-c-s1",
+            "right_id": "fam-a-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.17647058823529413,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s2",
+            "right_id": "fam-b-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.75,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s2",
+            "right_id": "fam-c-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.17647058823529413,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s3",
+            "right_id": "fam-c-s4",
+            "truth": false,
+            "template_only": false,
+            "score": 0.17647058823529413,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-a-s4",
+            "right_id": "fam-b-s5",
+            "truth": false,
+            "template_only": false,
+            "score": 0.75,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-b-s4",
+            "right_id": "fam-c-s2",
+            "truth": false,
+            "template_only": false,
+            "score": 0.17647058823529413,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          }
+        ]
+      },
+      "evaluation": {
+        "method": "ast",
+        "threshold": 0.8,
+        "metrics": {
+          "tp": 12,
+          "fp": 0,
+          "fn": 0,
+          "tn": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "unknown_count": 0,
+        "unknown_rate": 0.0,
+        "rows": [
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-d-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s1",
+            "right_id": "fam-e-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.11904761904761904,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-e-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s1",
+            "right_id": "fam-f-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.14814814814814814,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s2",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s3",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s4",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-f-s5",
+            "truth": true,
+            "template_only": false,
+            "score": 1.0,
+            "review_required": true,
+            "template_only_predicted": false,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-f-s1",
+            "right_id": "fam-d-s5",
+            "truth": false,
+            "template_only": true,
+            "score": 0.1,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s2",
+            "right_id": "fam-e-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.11904761904761904,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s2",
+            "right_id": "fam-f-s3",
+            "truth": false,
+            "template_only": false,
+            "score": 0.14814814814814814,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s3",
+            "right_id": "fam-f-s4",
+            "truth": false,
+            "template_only": false,
+            "score": 0.1,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-d-s5",
+            "right_id": "fam-e-s2",
+            "truth": false,
+            "template_only": false,
+            "score": 0.11904761904761904,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          },
+          {
+            "left_id": "fam-e-s4",
+            "right_id": "fam-f-s1",
+            "truth": false,
+            "template_only": false,
+            "score": 0.14814814814814814,
+            "review_required": false,
+            "template_only_predicted": true,
+            "status": "scored",
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  "candidate_index": {
+    "version": "token-index-v1",
+    "description": "assignment_id + token 3-gram -> submission IDs",
+    "candidate_recall": 1.0
+  },
+  "benchmark": {
+    "seed": 20261025,
+    "repeats": 3,
+    "sizes": [
+      100,
+      1000,
+      5000
+    ],
+    "parameters": {
+      "method": "token",
+      "ngram_size": 3,
+      "threshold": 0.55,
+      "index_version": "token-index-v1"
+    },
+    "environment": {
+      "python": "3.11.0 (main, Oct 24 2022, 18:26:48) [MSC v.1933 64 bit (AMD64)]",
+      "platform": "Windows-10-10.0.26200-SP0",
+      "implementation": "CPython"
+    },
+    "results": [
+      {
+        "records": 100,
+        "repeats": 3,
+        "median_wall_time_seconds": 0.22701969999616267,
+        "median_peak_memory_bytes": 1263056,
+        "median_build_seconds": 0.1765672999972594,
+        "median_full_scan_comparison_seconds": 0.02633870000136085,
+        "median_indexed_comparison_seconds": 0.027874399998836452,
+        "median_candidate_recall": 1.0,
+        "median_comparison_speedup": 0.9778584477164297,
+        "runs": [
+          {
+            "wall_time_seconds": 0.29155790000004345,
+            "peak_memory_bytes": 1302706,
+            "build_seconds": 0.2302027999976417,
+            "full_scan_comparison_seconds": 0.03072460000112187,
+            "indexed_comparison_seconds": 0.03063050000127987,
+            "full_candidate_count": 99,
+            "indexed_candidate_count": 99,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 1.0030721013316162
+          },
+          {
+            "wall_time_seconds": 0.22701969999616267,
+            "peak_memory_bytes": 1263056,
+            "build_seconds": 0.1765672999972594,
+            "full_scan_comparison_seconds": 0.024943799999164185,
+            "indexed_comparison_seconds": 0.02550859999973909,
+            "full_candidate_count": 99,
+            "indexed_candidate_count": 99,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 0.9778584477164297
+          },
+          {
+            "wall_time_seconds": 0.20812709999881918,
+            "peak_memory_bytes": 1011281,
+            "build_seconds": 0.15391399999862188,
+            "full_scan_comparison_seconds": 0.02633870000136085,
+            "indexed_comparison_seconds": 0.027874399998836452,
+            "full_candidate_count": 99,
+            "indexed_candidate_count": 99,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 0.9449064375362445
+          }
+        ]
+      },
+      {
+        "records": 1000,
+        "repeats": 3,
+        "median_wall_time_seconds": 5.3051676000031875,
+        "median_peak_memory_bytes": 12655234,
+        "median_build_seconds": 3.948652700000821,
+        "median_full_scan_comparison_seconds": 0.6864934000004723,
+        "median_indexed_comparison_seconds": 0.6700215000018943,
+        "median_candidate_recall": 1.0,
+        "median_comparison_speedup": 0.9376812181262345,
+        "runs": [
+          {
+            "wall_time_seconds": 2.8723375000008673,
+            "peak_memory_bytes": 12655234,
+            "build_seconds": 2.0733151999993424,
+            "full_scan_comparison_seconds": 0.30080350000207545,
+            "indexed_comparison_seconds": 0.4982187999994494,
+            "full_candidate_count": 999,
+            "indexed_candidate_count": 999,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 0.6037578268873192
+          },
+          {
+            "wall_time_seconds": 5.3051676000031875,
+            "peak_memory_bytes": 12460541,
+            "build_seconds": 3.948652700000821,
+            "full_scan_comparison_seconds": 0.6864934000004723,
+            "indexed_comparison_seconds": 0.6700215000018943,
+            "full_candidate_count": 999,
+            "indexed_candidate_count": 999,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 1.0245841364770107
+          },
+          {
+            "wall_time_seconds": 6.490044599995599,
+            "peak_memory_bytes": 14580397,
+            "build_seconds": 4.413955199997872,
+            "full_scan_comparison_seconds": 1.004659599999286,
+            "indexed_comparison_seconds": 1.071429799998441,
+            "full_candidate_count": 999,
+            "indexed_candidate_count": 999,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 0.9376812181262345
+          }
+        ]
+      },
+      {
+        "records": 5000,
+        "repeats": 3,
+        "median_wall_time_seconds": 17.15196669999932,
+        "median_peak_memory_bytes": 64912279,
+        "median_build_seconds": 12.737664799999038,
+        "median_full_scan_comparison_seconds": 2.3223342999990564,
+        "median_indexed_comparison_seconds": 2.130131900001288,
+        "median_candidate_recall": 1.0,
+        "median_comparison_speedup": 1.0068147559884333,
+        "runs": [
+          {
+            "wall_time_seconds": 22.100923199996032,
+            "peak_memory_bytes": 64912279,
+            "build_seconds": 17.379700599998614,
+            "full_scan_comparison_seconds": 2.340883799999574,
+            "indexed_comparison_seconds": 2.380338799997844,
+            "full_candidate_count": 4999,
+            "indexed_candidate_count": 4999,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 0.9834246284611645
+          },
+          {
+            "wall_time_seconds": 16.850707499997952,
+            "peak_memory_bytes": 64613662,
+            "build_seconds": 12.737664799999038,
+            "full_scan_comparison_seconds": 2.063504899997497,
+            "indexed_comparison_seconds": 2.049537800001417,
+            "full_candidate_count": 4999,
+            "indexed_candidate_count": 4999,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 1.0068147559884333
+          },
+          {
+            "wall_time_seconds": 17.15196669999932,
+            "peak_memory_bytes": 65429767,
+            "build_seconds": 12.699500499998976,
+            "full_scan_comparison_seconds": 2.3223342999990564,
+            "indexed_comparison_seconds": 2.130131900001288,
+            "full_candidate_count": 4999,
+            "indexed_candidate_count": 4999,
+            "candidate_recall": 1.0,
+            "comparison_speedup": 1.0902302810439353
+          }
+        ]
+      }
+    ]
+  }
+}
