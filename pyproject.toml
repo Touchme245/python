@@ -15,6 +15,7 @@ dev = ["pytest>=8.0"]
 [project.scripts]
 submission-import = "online_school.cli:main"
 submission-analyze = "online_school.analysis_cli:main"
+submission-similarity = "online_school.similarity_cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
