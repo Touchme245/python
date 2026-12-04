@@ -7,15 +7,23 @@ name = "online-school-submissions"
 version = "0.1.0"
 description = "Backend foundation for accepting and validating laboratory submissions"
 requires-python = ">=3.11"
-dependencies = ["pydantic>=2.7,<3"]
+dependencies = [
+    "pydantic>=2.7,<3",
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.30,<1",
+    "sqlalchemy>=2.0,<3",
+    "alembic>=1.14,<2",
+    "psycopg2-binary>=2.9,<3",
+]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0"]
+dev = ["pytest>=8.0", "httpx>=0.28,<1"]
 
 [project.scripts]
 submission-import = "online_school.cli:main"
 submission-analyze = "online_school.analysis_cli:main"
 submission-similarity = "online_school.similarity_cli:main"
+submission-api = "online_school.api.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

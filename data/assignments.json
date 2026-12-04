@@ -3,7 +3,16 @@
     "assignment_id": "lab-01",
     "title": "Лабораторная работа 1",
     "description": "Тестовое задание для проверки импорта сдач",
+    "teacher_id": "teacher-1",
     "requirements": ["Предоставить текстовое объяснение", "Приложить исходный код"],
     "allowed_templates": ["# TODO: implement", "def main():"]
+  },
+  {
+    "assignment_id": "lab-02",
+    "title": "Лабораторная работа 2",
+    "description": "Анализ сходства учебных сдач",
+    "teacher_id": "teacher-2",
+    "requirements": ["Реализовать анализ сходства", "Объяснить ограничения"],
+    "allowed_templates": ["# course-provided header"]
   }
 ]

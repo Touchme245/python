@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-online_school}
+      POSTGRES_USER: ${POSTGRES_USER:-online_school}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-online_school}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/${POSTGRES_DB:-online_school}
+      AUTH_TOKENS_JSON: ${AUTH_TOKENS_JSON:?set AUTH_TOKENS_JSON in .env}
+      ASSIGNMENTS_FILE: /app/data/assignments.json
+      CONCURRENCY_LIMIT: ${CONCURRENCY_LIMIT:-3}
+      QUEUE_LIMIT: ${QUEUE_LIMIT:-20}
+      JOB_TIMEOUT_SECONDS: ${JOB_TIMEOUT_SECONDS:-30}
+      MAX_ATTEMPTS: ${MAX_ATTEMPTS:-3}
+      RETRY_BASE_SECONDS: ${RETRY_BASE_SECONDS:-0.25}
+      RETRY_JITTER_SECONDS: ${RETRY_JITTER_SECONDS:-0.1}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      CREATE_SCHEMA: "false"
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    command:
+      - sh
+      - -c
+      - alembic upgrade head && exec uvicorn online_school.api.app:create_app --factory --host 0.0.0.0 --port 8000
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

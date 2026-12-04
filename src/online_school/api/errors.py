@@ -1,0 +1,18 @@
+class ApiError(Exception):
+    def __init__(self, status_code: int, code: str, message: str) -> None:
+        self.status_code = status_code
+        self.code = code
+        self.message = message
+        super().__init__(message)
+
+
+class QueueFullError(Exception):
+    pass
+
+
+class JobConflictError(Exception):
+    pass
+
+
+class JobNotFoundError(Exception):
+    pass

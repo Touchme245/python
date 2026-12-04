@@ -10,6 +10,7 @@ class Assignment:
     title: str
     requirements: tuple[str, ...] = ()
     allowed_templates: tuple[str, ...] = ()
+    teacher_id: str = ""
 
 @dataclass(frozen=True, slots=True)
 class Evidence:
