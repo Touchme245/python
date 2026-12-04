@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-04T07:03:47.168466+00:00",
+  "environment": {
+    "python": "3.11.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "processor": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+    "cpu_count": 12
+  },
+  "load_model": {
+    "executor_jobs": 20,
+    "executor_delay_seconds": 0.02,
+    "executor_queue_limit": 20,
+    "thread_tasks": 20,
+    "thread_workers": 4,
+    "process_tasks": 8,
+    "process_workers": 3,
+    "cpu_iterations_per_task": 250000
+  },
+  "executor_sequential": {
+    "jobs": 20,
+    "concurrency": 1,
+    "queue_limit": 20,
+    "wall_time_seconds": 0.4524,
+    "throughput_jobs_per_second": 44.21,
+    "errors": 0,
+    "statuses": {
+      "succeeded": 20
+    }
+  },
+  "executor_concurrent": {
+    "jobs": 20,
+    "concurrency": 3,
+    "queue_limit": 20,
+    "wall_time_seconds": 0.1707,
+    "throughput_jobs_per_second": 117.2,
+    "errors": 0,
+    "statuses": {
+      "succeeded": 20
+    }
+  },
+  "executor_speedup": 2.65,
+  "threaded_delayed_source": {
+    "tasks": 20,
+    "workers": 4,
+    "delay_seconds": 0.02,
+    "sequential_wall_seconds": 0.4077,
+    "threaded_wall_seconds": 0.1043,
+    "speedup": 3.91,
+    "results_match": true
+  },
+  "process_cpu_analyzer": {
+    "tasks": 8,
+    "workers": 3,
+    "iterations_per_task": 250000,
+    "sequential_wall_seconds": 0.4828,
+    "process_wall_seconds": 1.1692,
+    "speedup": 0.41,
+    "results_match": true
+  },
+  "notes": [
+    "DelayAnalyzer models an I/O-bound adapter and releases the GIL in sleep.",
+    "The CPU benchmark uses pure Python arithmetic and a process pool.",
+    "Wall time includes executor start, enqueue, and wait_idle overhead.",
+    "Measurements are single-run observations for the local environment."
+  ]
+}
