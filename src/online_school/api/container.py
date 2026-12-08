@@ -26,12 +26,14 @@ from online_school.jobs.executor import (
 from online_school.schemas import SubmissionInput
 from online_school.service import SubmissionIntakeService
 
+from .decision_store import SqlDecisionStore
 from .errors import ApiError
 from .job_store import SqlJobStore
 from .models import AssignmentRow, JobRow, ReportRow, SubmissionRow
 from .repositories import SqlSubmissionRepository
 from .schemas import SubmissionCreate
 from .serializers import (
+    decision_to_dict,
     job_to_dict,
     report_to_dict,
     submission_to_dict,
@@ -64,6 +66,7 @@ class AppContainer:
         self.registry = self.application.registry
         self.analysis_service = self.application.analysis_service
         self.job_store = SqlJobStore(session_factory)
+        self.decision_store = SqlDecisionStore(session_factory)
         self.executor = JobExecutor(
             store=self.job_store,
             analysis_service=self.analysis_service,
@@ -243,6 +246,46 @@ class AppContainer:
             ).all()
             return [report_to_dict(report) for report in reports]
 
+    def create_teacher_decision(
+        self,
+        principal: Principal,
+        report_id: str,
+        outcome: str,
+        rationale: str,
+    ) -> dict[str, Any]:
+        if principal.role != "teacher":
+            raise ApiError(
+                403,
+                "TEACHER_ONLY",
+                "Решение может сохранить только преподаватель",
+            )
+        rationale = rationale.strip()
+        if outcome == "policy_violation" and not rationale:
+            raise ApiError(
+                422,
+                "RATIONALE_REQUIRED",
+                "Для policy_violation требуется непустое обоснование",
+            )
+        with self.session_factory() as session:
+            self._report_or_404(session, principal, report_id)
+        row = self.decision_store.create(
+            report_id,
+            principal.principal_id,
+            outcome,
+            rationale,
+        )
+        return decision_to_dict(row)
+
+    def get_teacher_decisions(
+        self, principal: Principal, report_id: str
+    ) -> list[dict[str, Any]]:
+        with self.session_factory() as session:
+            self._report_or_404(session, principal, report_id)
+        return [
+            decision_to_dict(row)
+            for row in self.decision_store.list_for_report(report_id)
+        ]
+
     async def cancel_job(self, principal: Principal, job_id: str) -> dict[str, Any]:
         await asyncio.to_thread(self.get_job, principal, job_id)
         try:
@@ -305,6 +348,19 @@ class AppContainer:
 
     def close(self) -> None:
         self.engine.dispose()
+
+    def _report_or_404(
+        self, session: Session, principal: Principal, report_id: str
+    ) -> ReportRow:
+        report = session.get(ReportRow, report_id)
+        if report is None:
+            raise ApiError(404, "REPORT_NOT_FOUND", "Отчёт не найден")
+        submission = session.get(SubmissionRow, report.submission_id)
+        if submission is None or not self._can_access_submission(
+            session, principal, submission
+        ):
+            raise ApiError(404, "REPORT_NOT_FOUND", "Отчёт не найден")
+        return report
 
     def _submission_or_404(
         self, session: Session, principal: Principal, submission_id: str

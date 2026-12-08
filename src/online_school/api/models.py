@@ -6,6 +6,7 @@ from typing import Any
 from sqlalchemy import (
     JSON,
     Boolean,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Index,
@@ -107,4 +108,23 @@ class ReportRow(Base):
     analyzer_id: Mapped[str] = mapped_column(String(128))
     analyzer_version: Mapped[str] = mapped_column(String(64))
     payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)
+
+
+class TeacherDecisionRow(Base):
+    __tablename__ = "teacher_decisions"
+    __table_args__ = (
+        CheckConstraint(
+            "outcome IN ('no_issue', 'needs_clarification', 'policy_violation')",
+            name="ck_teacher_decisions_outcome",
+        ),
+    )
+
+    decision_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    report_id: Mapped[str] = mapped_column(
+        ForeignKey("analysis_reports.report_id"), index=True
+    )
+    teacher_id: Mapped[str] = mapped_column(String(128), index=True)
+    outcome: Mapped[str] = mapped_column(String(32))
+    rationale: Mapped[str] = mapped_column(Text, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utc_now)

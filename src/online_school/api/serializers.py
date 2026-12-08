@@ -7,7 +7,13 @@ from typing import Any
 from online_school.contracts import AnalysisReport, Assignment
 from online_school.domain import Submission
 
-from .models import AssignmentRow, JobRow, ReportRow, SubmissionRow
+from .models import (
+    AssignmentRow,
+    JobRow,
+    ReportRow,
+    SubmissionRow,
+    TeacherDecisionRow,
+)
 
 
 def to_iso(value: datetime | None) -> str | None:
@@ -72,6 +78,17 @@ def report_to_dict(row: ReportRow) -> dict[str, Any]:
         "analyzer_id": row.analyzer_id,
         "analyzer_version": row.analyzer_version,
         **payload,
+        "created_at": to_iso(row.created_at),
+    }
+
+
+def decision_to_dict(row: TeacherDecisionRow) -> dict[str, Any]:
+    return {
+        "decision_id": row.decision_id,
+        "report_id": row.report_id,
+        "teacher_id": row.teacher_id,
+        "outcome": row.outcome,
+        "rationale": row.rationale,
         "created_at": to_iso(row.created_at),
     }
 

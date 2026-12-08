@@ -96,6 +96,25 @@ def test_success_is_idempotent_for_one_canonical_report(tmp_path: Path) -> None:
         assert len(session.scalars(select(ReportRow)).all()) == 1
 
 
+def test_late_report_after_timeout_is_not_written(tmp_path: Path) -> None:
+    store, factory = make_store(tmp_path)
+    assert store.mark_running("job-1", 1, datetime.now(timezone.utc))
+    store.complete_failure(
+        "job-1",
+        1,
+        "timed_out",
+        "JOB_TIMEOUT",
+        "timeout",
+        50,
+    )
+    assert store.complete_success("job-1", 1, report(), 60) is None
+    with factory() as session:
+        job = session.get(JobRow, "job-1")
+        assert job is not None
+        assert job.status == "timed_out"
+        assert session.scalars(select(ReportRow)).all() == []
+
+
 def test_report_write_error_rolls_back_job_status(tmp_path: Path) -> None:
     store, factory = make_store(tmp_path)
     assert store.mark_running("job-1", 1, datetime.now(timezone.utc))
@@ -163,6 +182,36 @@ def test_retry_state_is_persisted_and_can_run_again(tmp_path: Path) -> None:
         assert job is not None
         assert job.status == "succeeded"
         assert job.attempt_no == 2
+
+
+def test_recovery_requeues_retrying_job(tmp_path: Path) -> None:
+    store, factory = make_store(tmp_path)
+    assert store.mark_running("job-1", 1, datetime.now(timezone.utc))
+    store.record_retry("job-1", 2, "ANALYZER_TRANSIENT", "temporary", 4)
+    queued = store.recover_incomplete()
+    assert queued == ["job-1"]
+    state = store.get_job("job-1")
+    assert state is not None
+    assert state.status == "queued"
+    assert state.error_code == "RECOVERED"
+    with factory() as session:
+        job = session.get(JobRow, "job-1")
+        assert job is not None
+        assert job.started_at is None
+
+
+def test_summary_reports_statuses_durations_and_retries(tmp_path: Path) -> None:
+    store, _ = make_store(tmp_path)
+    assert store.mark_running("job-1", 1, datetime.now(timezone.utc))
+    store.record_retry("job-1", 2, "ANALYZER_TRANSIENT", "temporary", 4)
+    assert store.mark_running("job-1", 2, datetime.now(timezone.utc))
+    assert store.complete_success("job-1", 2, report(), 8)
+    summary = store.summary()
+    assert summary["jobs_by_status"] == {"succeeded": 1}
+    assert summary["completed_jobs"] == 1
+    assert summary["total_duration_ms"] == 8
+    assert summary["retries"] == 1
+    assert summary["retry_attempts"] == 1
 
 
 def test_job_state_exposes_metadata(tmp_path: Path) -> None:

@@ -528,6 +528,39 @@ def test_retry_exhaustion_is_terminal() -> None:
     asyncio.run(scenario())
 
 
+def test_cancel_during_retry_delay_marks_cancelled() -> None:
+    async def scenario() -> None:
+        delay_started = asyncio.Event()
+        release = asyncio.Event()
+
+        async def fake_sleep(delay: float) -> None:
+            delay_started.set()
+            await release.wait()
+
+        TransientAnalyzer.reset(10)
+        store = FakeStore()
+        store.add("job")
+        executor = make_executor(
+            store,
+            TransientAnalyzer,
+            max_attempts=5,
+            retry_base_seconds=1,
+            sleep=fake_sleep,
+        )
+        executor.start()
+        executor.enqueue("job")
+        await asyncio.wait_for(delay_started.wait(), timeout=5)
+        await executor.cancel("job")
+        release.set()
+        await executor.wait_idle(timeout=5)
+        await executor.stop()
+        assert TransientAnalyzer.calls == 1
+        assert store.jobs["job"].status == "cancelled"
+        assert "job" not in store.reports
+
+    asyncio.run(scenario())
+
+
 def test_crash_after_compute_is_recovered_without_duplicate_report() -> None:
     async def scenario() -> None:
         store = FakeStore()

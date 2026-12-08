@@ -87,6 +87,7 @@ class ApiSettings:
     allowed_analyzers: tuple[str, ...] = ("length", "template", "ai-declaration")
     default_analyzer: str = "length"
     log_level: str = "INFO"
+    log_format: str = "text"
 
     def __post_init__(self) -> None:
         if self.concurrency_limit < 1:
@@ -103,6 +104,8 @@ class ApiSettings:
             raise ValueError("retry_jitter_seconds не должен быть отрицательным")
         if self.default_analyzer not in self.allowed_analyzers:
             raise ValueError("default_analyzer должен входить в allowed_analyzers")
+        if self.log_format not in {"text", "json"}:
+            raise ValueError("log_format должен быть text или json")
 
     @classmethod
     def from_env(cls) -> ApiSettings:
@@ -125,4 +128,5 @@ class ApiSettings:
             create_schema=_env_bool("CREATE_SCHEMA", False),
             seed_demo=_env_bool("SEED_DEMO", True),
             log_level=os.getenv("LOG_LEVEL", "INFO"),
+            log_format=os.getenv("LOG_FORMAT", "text"),
         )

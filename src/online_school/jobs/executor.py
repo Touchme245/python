@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import inspect
 import logging
 import random
 import threading
@@ -215,6 +216,8 @@ class JobExecutor:
             await asyncio.wait_for(wait_until_idle(), timeout=timeout)
 
     async def recover(self) -> int:
+        if not self._started:
+            raise RuntimeError("Исполнитель не запущен")
         job_ids = await asyncio.to_thread(self._store.recover_incomplete)
         for job_id in job_ids:
             await self._queue.put(job_id)
@@ -432,7 +435,32 @@ class JobExecutor:
                     )
                     delay = self._retry_delay(next_attempt)
                     if delay:
-                        await self._sleep(delay)
+                        sleeper = asyncio.create_task(
+                            self._wait_retry_delay(delay)
+                        )
+                        self._retry_tasks[job_id] = sleeper
+                        try:
+                            await sleeper
+                        except asyncio.CancelledError:
+                            if self._stopping:
+                                duration_ms = int(
+                                    (time.perf_counter() - started) * 1000
+                                )
+                                await asyncio.shield(
+                                    asyncio.to_thread(
+                                        self._store.complete_failure,
+                                        job_id,
+                                        attempt_no,
+                                        "interrupted",
+                                        "JOB_INTERRUPTED",
+                                        "Исполнитель остановлен во время паузы",
+                                        duration_ms,
+                                    )
+                                )
+                                raise
+                            return
+                        finally:
+                            self._retry_tasks.pop(job_id, None)
                     attempt_no = next_attempt
                     continue
                 await asyncio.to_thread(
@@ -506,6 +534,11 @@ class JobExecutor:
             self._crash_hook("after_compute")
         return AttemptOutcome(report=report, duration_ms=duration_ms)
 
+    async def _wait_retry_delay(self, delay: float) -> None:
+        result = self._sleep(delay)
+        if inspect.isawaitable(result):
+            await result
+
     def _retry_delay(self, attempt_no: int) -> float:
         base = self._settings.retry_base_seconds * (2 ** (attempt_no - 2))
         jitter = 0.0
@@ -532,6 +565,8 @@ class JobExecutor:
                 "event": "job_state",
                 "correlation_id": state.correlation_id,
                 "job_id": state.job_id,
+                "submission_id": state.submission_id,
+                "analyzer_id": state.analyzer_id,
                 "attempt_no": attempt_no,
                 "status": status,
                 "duration_ms": duration_ms,

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "online-school-submissions"
-version = "0.1.0"
+version = "1.0.0"
 description = "Backend foundation for accepting and validating laboratory submissions"
 requires-python = ">=3.11"
 dependencies = [

@@ -27,6 +27,7 @@ services:
       RETRY_BASE_SECONDS: ${RETRY_BASE_SECONDS:-0.25}
       RETRY_JITTER_SECONDS: ${RETRY_JITTER_SECONDS:-0.1}
       LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FORMAT: ${LOG_FORMAT:-json}
       CREATE_SCHEMA: "false"
     ports:
       - "${API_PORT:-8000}:8000"

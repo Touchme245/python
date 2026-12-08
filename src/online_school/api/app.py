@@ -11,6 +11,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from online_school.analysis_service import AnalyzerFactory
+from online_school.logging_utils import configure_logging
 
 from . import models
 from .container import AppContainer
@@ -26,7 +27,7 @@ def create_app(
     crash_hook: Callable[[str], None] | None = None,
 ) -> FastAPI:
     selected = settings or ApiSettings.from_env()
-    logging.basicConfig(level=selected.log_level)
+    configure_logging(selected.log_level, selected.log_format)
     logging.getLogger("online_school").setLevel(selected.log_level)
 
     @asynccontextmanager
@@ -58,7 +59,7 @@ def create_app(
 
     app = FastAPI(
         title="Online School Analysis API",
-        version="0.3.0",
+        version="1.0.0",
         lifespan=lifespan,
     )
     app.include_router(router)

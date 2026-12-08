@@ -27,6 +27,7 @@ def test_alembic_upgrade_creates_persistence_schema(
         "submissions",
         "analysis_jobs",
         "analysis_reports",
+        "teacher_decisions",
     } <= tables
     job_columns = {column["name"] for column in inspector.get_columns("analysis_jobs")}
     assert {
@@ -41,4 +42,22 @@ def test_alembic_upgrade_creates_persistence_schema(
     } <= job_columns
     indexes = {index["name"] for index in inspector.get_indexes("analysis_reports")}
     assert "uq_reports_canonical_job" in indexes
+    decision_columns = {
+        column["name"] for column in inspector.get_columns("teacher_decisions")
+    }
+    assert {
+        "decision_id",
+        "report_id",
+        "teacher_id",
+        "outcome",
+        "rationale",
+        "created_at",
+    } <= decision_columns
+    decision_indexes = {
+        index["name"] for index in inspector.get_indexes("teacher_decisions")
+    }
+    assert {
+        "ix_teacher_decisions_report_id",
+        "ix_teacher_decisions_teacher_id",
+    } <= decision_indexes
     engine.dispose()

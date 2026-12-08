@@ -17,6 +17,8 @@ from .schemas import (
     ReportResponse,
     SubmissionCreate,
     SubmissionResponse,
+    TeacherDecisionCreate,
+    TeacherDecisionResponse,
 )
 from .settings import Principal
 
@@ -112,6 +114,40 @@ async def get_reports(
 ) -> list[dict[str, object]]:
     return await asyncio.to_thread(
         container.get_reports, principal, submission_id
+    )
+
+
+@router.post(
+    "/reports/{report_id}/decisions",
+    response_model=TeacherDecisionResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_teacher_decision(
+    report_id: str,
+    payload: TeacherDecisionCreate,
+    principal: Principal = Depends(require_teacher),
+    container: AppContainer = Depends(get_container),
+) -> dict[str, object]:
+    return await asyncio.to_thread(
+        container.create_teacher_decision,
+        principal,
+        report_id,
+        payload.outcome,
+        payload.rationale,
+    )
+
+
+@router.get(
+    "/reports/{report_id}/decisions",
+    response_model=list[TeacherDecisionResponse],
+)
+async def get_teacher_decisions(
+    report_id: str,
+    principal: Principal = Depends(get_principal),
+    container: AppContainer = Depends(get_container),
+) -> list[dict[str, object]]:
+    return await asyncio.to_thread(
+        container.get_teacher_decisions, principal, report_id
     )
 
 

@@ -225,12 +225,34 @@ class SqlJobStore:
             retries = session.scalar(
                 select(func.count()).select_from(JobRow).where(JobRow.attempt_no > 1)
             )
+            retry_attempts = session.scalar(
+                select(func.coalesce(func.sum(JobRow.attempt_no - 1), 0))
+            )
+            error_counts = {
+                code: count
+                for code, count in session.execute(
+                    select(JobRow.error_code, func.count())
+                    .where(JobRow.error_code.is_not(None))
+                    .group_by(JobRow.error_code)
+                )
+            }
+        ordered = sorted(durations)
+        if not ordered:
+            median = None
+        elif len(ordered) % 2:
+            median = ordered[len(ordered) // 2]
+        else:
+            middle = len(ordered) // 2
+            median = (ordered[middle - 1] + ordered[middle]) / 2
         return {
             "jobs_by_status": counts,
             "completed_jobs": len(durations),
             "total_duration_ms": sum(durations),
-            "median_duration_ms": (
-                sorted(durations)[len(durations) // 2] if durations else None
+            "average_duration_ms": (
+                round(sum(durations) / len(durations), 2) if durations else None
             ),
+            "median_duration_ms": median,
             "retries": retries or 0,
+            "retry_attempts": int(retry_attempts or 0),
+            "error_counts": error_counts,
         }

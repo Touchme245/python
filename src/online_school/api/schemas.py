@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -65,6 +65,22 @@ class ReportResponse(BaseModel):
     similarity: float | None
     evidence: list[dict[str, Any]]
     metadata: dict[str, Any]
+    created_at: str | None
+
+
+class TeacherDecisionCreate(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    outcome: Literal["no_issue", "needs_clarification", "policy_violation"]
+    rationale: str = Field(default="", max_length=4000)
+
+
+class TeacherDecisionResponse(BaseModel):
+    decision_id: str
+    report_id: str
+    teacher_id: str
+    outcome: str
+    rationale: str
     created_at: str | None
 
 
